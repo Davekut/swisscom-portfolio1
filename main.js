@@ -1,4 +1,3 @@
-// Project Data
 const projectData = {
     'project-1': {
         title: 'Project 1',
@@ -22,16 +21,12 @@ const projectData = {
     }
 };
 
-// Modal Elements
 const modal = document.getElementById('projectModal');
 const modalTitle = document.getElementById('modalTitle');
 const modalDescription = document.getElementById('modalDescription');
 const closeModal = document.querySelector('.close-modal');
-
-// Timeline Items
 const timelineItems = document.querySelectorAll('.timeline-item');
 
-// Open Modal
 timelineItems.forEach(item => {
     item.addEventListener('click', function() {
         const projectId = this.getAttribute('data-project');
@@ -46,13 +41,11 @@ timelineItems.forEach(item => {
     });
 });
 
-// Close Modal
 closeModal.addEventListener('click', function() {
     modal.classList.remove('active');
     document.body.style.overflow = '';
 });
 
-// Close Modal on Outside Click
 modal.addEventListener('click', function(e) {
     if (e.target === modal) {
         modal.classList.remove('active');
@@ -60,10 +53,32 @@ modal.addEventListener('click', function(e) {
     }
 });
 
-// Close Modal on Escape Key
 document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && modal.classList.contains('active')) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
+    }
+});
+
+const hamburger = document.querySelector('.hamburger');
+const navContainer = document.querySelector('.nav-container');
+const navLinks = document.querySelectorAll('.nav-link');
+
+hamburger.addEventListener('click', function() {
+    hamburger.classList.toggle('active');
+    navContainer.classList.toggle('active');
+});
+
+navLinks.forEach(link => {
+    link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navContainer.classList.remove('active');
+    });
+});
+
+document.addEventListener('click', function(e) {
+    if (!navContainer.contains(e.target) && !hamburger.contains(e.target)) {
+        hamburger.classList.remove('active');
+        navContainer.classList.remove('active');
     }
 });
