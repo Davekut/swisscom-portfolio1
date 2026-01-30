@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Transparent background -->
+  <path
+    d="M0 430
+       C140 405 250 475 390 448
+       C520 422 590 505 720 472
+       C820 447 860 410 900 420
+       L900 600 L0 600 Z"
+    fill="#cfcfcf"/>
+</svg>
